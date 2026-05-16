@@ -34,7 +34,7 @@
 Языковая политика: Java Spring для Gateway, админ-интерфейса и бизнес-логики маршрутизации; Python для AI Service, ETL и работы с моделями.
 
 ## 5. Пайплайн обработки запроса
-1. **Прием запроса:** Gateway → AI Service (`POST /api/v1/ai/get_recommendation`). (Реализуем иденпотентность при запросах чрез X-Idempotency-Key и traceId.)
+1. **Прием запроса:** Gateway → AI Service (`POST /api/v1/ai/get_duplicates`). (Реализуем иденпотентность при запросах чрез X-Idempotency-Key и traceId.)
 2. **Кэш-проверка:** Вычисление хэша (`query + metadata_filters + config`). При hit в Redis → возврат кэшированного результата.
 3. **Эмбеддинг:** AI Service → Internal Model Serving → генерация вектора запроса.
 4. **Векторный поиск:** AI Service → Qdrant (`search` с фильтрами по метаданным, `top_k`).
